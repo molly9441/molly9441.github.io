@@ -25,15 +25,21 @@
       height: 100dvh;
       overflow-y: auto;
       padding: 28px 22px;
+      background: #fff;
     }
 
     /* 1번 칼럼: 프로필 & 노트 */
     .left {
-      border-right: 1px solid #efefef;
       font-size: 13px;
       line-height: 1.65;
     }
-    .left h1 { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .left h1 {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+    .left h1:hover { text-decoration: underline; }
     .left .meta { color: #555; margin-bottom: 14px; }
     .left .links { margin-bottom: 20px; }
     .left .links a {
@@ -53,7 +59,6 @@
 
     /* 2번 칼럼: 펼쳐진 작업·아카이브 스프레드 */
     .center {
-      background: #fafafa;
       padding: 28px;
     }
     .spread-header {
@@ -63,7 +68,6 @@
       gap: 12px;
       margin-bottom: 20px;
       padding-bottom: 10px;
-      border-bottom: 1px solid #e5e5e5;
     }
     .spread-title { font-size: 14px; font-weight: 500; }
     .spread-sub { font-size: 12px; color: #666; font-style: italic; }
@@ -75,28 +79,27 @@
       align-items: start;
     }
     .tile {
-      background: #ececec;
-      border: 1px solid #e2e2e2;
+      background: #f2f2f2;
       padding: 14px;
       min-height: 220px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
+    .tile.is-link { cursor: pointer; }
+    .tile.is-link:hover { background: #eaeaea; }
     .tile.span-7 { grid-column: span 7; min-height: 310px; }
     .tile.span-5 { grid-column: span 5; min-height: 250px; }
     .tile.span-4 { grid-column: span 4; min-height: 230px; }
     .tile.span-6 { grid-column: span 6; min-height: 240px; }
     .tile.span-8 { grid-column: span 8; min-height: 280px; }
-    .tile.span-12 { grid-column: span 12; min-height: 180px; background: #fff; }
+    .tile.span-12 { grid-column: span 12; min-height: 180px; }
 
     .tile-label { font-size: 11px; color: #666; }
     .tile-caption { font-size: 12px; color: #222; line-height: 1.5; }
 
     .text-entry {
-      background: #fff;
-      border: 1px solid #e5e5e5;
-      padding: 24px;
+      padding: 8px 0 24px;
       font-size: 13.5px;
       line-height: 1.8;
       color: #222;
@@ -106,12 +109,10 @@
 
     /* 3번 칼럼: 카테고리 아코디언 */
     .right {
-      border-left: 1px solid #efefef;
       font-size: 13px;
     }
     .cat-group {
-      border-bottom: 1px solid #efefef;
-      padding: 12px 0;
+      padding: 10px 0;
     }
     .cat-toggle {
       width: 100%;
@@ -164,7 +165,7 @@
 
     @media (max-width: 900px) {
       body { display: block; height: auto; overflow: visible; }
-      .col { height: auto; overflow: visible; border: none; padding: 20px; }
+      .col { height: auto; overflow: visible; padding: 20px; }
       .center { padding: 20px; }
       .spread-grid { grid-template-columns: 1fr; }
       .tile.span-7, .tile.span-5, .tile.span-4, .tile.span-6, .tile.span-8, .tile.span-12 {
@@ -176,7 +177,7 @@
 </head>
 <body>
   <aside class="col left">
-    <h1>Nanjoo Lee</h1>
+    <h1 id="home-link" title="전체 랜덤 라이브러리 보기">Nanjoo Lee</h1>
     <div class="meta">South-Korean Artist<br />Currently based in Seoul</div>
     <div class="links">
       <a href="mailto:molly9441@gmail.com">↗ Email</a>
@@ -196,7 +197,7 @@
         <span class="sign">−</span>
       </button>
       <div class="cat-items">
-        <button class="item-btn is-active" type="button" data-key="work-1">
+        <button class="item-btn" type="button" data-key="work-1">
           <span class="item-num">01</span><em>Platanus Diary</em>
         </button>
         <button class="item-btn" type="button" data-key="work-2">
@@ -279,10 +280,52 @@
 
     const stage = document.getElementById("stage");
     const cvLink = document.getElementById("cv-link");
+    const homeLink = document.getElementById("home-link");
 
     function clearActive() {
       document.querySelectorAll(".item-btn").forEach(b => b.classList.remove("is-active"));
       cvLink.classList.remove("is-active");
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderRandomLibrary() {
+      clearActive();
+      const allTiles = [];
+      Object.entries(ARCHIVE_DATA).forEach(([key, data]) => {
+        if (data.type === "spread") {
+          data.tiles.forEach(t => {
+            allTiles.push({ ...t, projectKey: key, projectTitle: data.title });
+          });
+        }
+      });
+
+      const randomized = shuffle(allTiles);
+      const tilesHtml = randomized.map(t => `
+        <article class="tile is-link ${t.span}" data-project-key="${t.projectKey}">
+          <div class="tile-label">${t.label}</div>
+          <div class="tile-caption">${t.projectTitle} — ${t.caption}</div>
+        </article>
+      `).join("");
+
+      stage.innerHTML = `<div class="spread-grid">${tilesHtml}</div>`;
+
+      stage.querySelectorAll(".tile.is-link").forEach(tile => {
+        tile.addEventListener("click", () => {
+          const key = tile.dataset.projectKey;
+          clearActive();
+          const btn = document.querySelector(`.item-btn[data-key="${key}"]`);
+          if (btn) btn.classList.add("is-active");
+          render(key);
+        });
+      });
     }
 
     function render(key) {
@@ -342,7 +385,11 @@
       render("cv");
     });
 
-    render("work-1");
+    homeLink.addEventListener("click", () => {
+      renderRandomLibrary();
+    });
+
+    renderRandomLibrary();
   </script>
 </body>
 </html>
