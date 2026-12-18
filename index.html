@@ -57,10 +57,16 @@
     }
     .left .note-en, .left .note-ko { margin-bottom: 14px; color: #222; }
 
-    /* 2번 칼럼: 펼쳐진 작업·아카이브 스프레드 */
+    /* 2번 칼럼: 펼쳐진 작업·아카이브 스프레드 (스크롤바 숨김) */
     .center {
       padding: 28px;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE, Edge */
     }
+    .center::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+    }
+
     .spread-header {
       display: flex;
       justify-content: space-between;
@@ -107,33 +113,22 @@
     }
     .text-entry h2 { font-size: 16px; font-weight: 500; margin-bottom: 12px; }
 
-    /* 3번 칼럼: 카테고리 아코디언 */
+    /* 3번 칼럼: 상시 노출 카테고리 & 프로젝트 목록 */
     .right {
-      font-size: 13px;
+      font-size: 14.5px;
     }
     .cat-group {
-      padding: 10px 0;
+      margin-bottom: 24px;
     }
-    .cat-toggle {
-      width: 100%;
-      background: none;
-      border: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: inherit;
-      font-size: 12px;
+    .cat-label {
+      font-size: 14.5px;
       font-weight: 500;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       color: #111;
-      cursor: pointer;
-      padding: 4px 0;
+      padding: 6px 0;
+      border-bottom: 0.15pt solid #d8d8d8;
     }
     .cat-items {
-      display: none;
-      padding-top: 8px;
-    }
-    .cat-group.is-open .cat-items {
       display: block;
     }
     .item-btn {
@@ -141,15 +136,15 @@
       text-align: left;
       background: none;
       border: none;
+      border-bottom: 0.15pt solid #d8d8d8;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 14.5px;
       line-height: 1.45;
       color: #444;
-      padding: 6px 4px;
+      padding: 7px 0;
       cursor: pointer;
-      border-radius: 2px;
     }
-    .item-btn:hover { background: #f5f5f5; color: #111; }
+    .item-btn:hover { color: #111; }
     .item-btn.is-active {
       font-weight: 500;
       color: #111;
@@ -158,9 +153,9 @@
     }
     .item-num {
       display: inline-block;
-      width: 24px;
+      width: 26px;
       color: #888;
-      font-size: 11px;
+      font-size: 12px;
     }
 
     @media (max-width: 900px) {
@@ -191,11 +186,8 @@
   <main class="col center" id="stage"></main>
 
   <nav class="col right" aria-label="Archive categories">
-    <div class="cat-group is-open" data-cat="WORK">
-      <button class="cat-toggle" type="button" aria-expanded="true">
-        <span>WORK</span>
-        <span class="sign">−</span>
-      </button>
+    <div class="cat-group">
+      <div class="cat-label">WORK</div>
       <div class="cat-items">
         <button class="item-btn" type="button" data-key="work-1">
           <span class="item-num">01</span><em>Platanus Diary</em>
@@ -209,11 +201,8 @@
       </div>
     </div>
 
-    <div class="cat-group" data-cat="TEXT">
-      <button class="cat-toggle" type="button" aria-expanded="false">
-        <span>TEXT</span>
-        <span class="sign">+</span>
-      </button>
+    <div class="cat-group">
+      <div class="cat-label">TEXT</div>
       <div class="cat-items">
         <button class="item-btn" type="button" data-key="text-1">
           <span class="item-num">01</span><em>Portaling Notes</em>
@@ -360,15 +349,6 @@
         `;
       }
     }
-
-    document.querySelectorAll(".cat-toggle").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const group = btn.closest(".cat-group");
-        const isOpen = group.classList.toggle("is-open");
-        btn.setAttribute("aria-expanded", String(isOpen));
-        btn.querySelector(".sign").textContent = isOpen ? "−" : "+";
-      });
-    });
 
     document.querySelectorAll(".item-btn").forEach(btn => {
       btn.addEventListener("click", () => {
