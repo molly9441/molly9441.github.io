@@ -41,8 +41,14 @@
       color: #111;
       text-decoration: none;
       margin-bottom: 3px;
+      cursor: pointer;
     }
     .left .links a:hover { text-decoration: underline; }
+    .left .links a.is-active {
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
     .left .note-en, .left .note-ko { margin-bottom: 14px; color: #222; }
 
     /* 2번 칼럼: 펼쳐진 작업·아카이브 스프레드 */
@@ -80,6 +86,7 @@
     .tile.span-7 { grid-column: span 7; min-height: 310px; }
     .tile.span-5 { grid-column: span 5; min-height: 250px; }
     .tile.span-4 { grid-column: span 4; min-height: 230px; }
+    .tile.span-6 { grid-column: span 6; min-height: 240px; }
     .tile.span-8 { grid-column: span 8; min-height: 280px; }
     .tile.span-12 { grid-column: span 12; min-height: 180px; background: #fff; }
 
@@ -160,7 +167,7 @@
       .col { height: auto; overflow: visible; border: none; padding: 20px; }
       .center { padding: 20px; }
       .spread-grid { grid-template-columns: 1fr; }
-      .tile.span-7, .tile.span-5, .tile.span-4, .tile.span-8, .tile.span-12 {
+      .tile.span-7, .tile.span-5, .tile.span-4, .tile.span-6, .tile.span-8, .tile.span-12 {
         grid-column: span 1;
         min-height: 200px;
       }
@@ -172,9 +179,9 @@
     <h1>Nanjoo Lee</h1>
     <div class="meta">South-Korean Artist<br />Currently based in Seoul</div>
     <div class="links">
-      <a href="#">↗ Email</a>
-      <a href="#">↗ Instagram</a>
-      <a href="#">↗ CV</a>
+      <a href="mailto:molly9441@gmail.com">↗ Email</a>
+      <a href="https://instagram.com/nanjoo.lee_" target="_blank" rel="noopener">↗ Instagram</a>
+      <a href="#cv" id="cv-link" data-key="cv">↗ CV</a>
     </div>
     <div class="note-en">English artist statement placeholder.</div>
     <div class="note-ko">국문 작가 노트 자리입니다.</div>
@@ -212,21 +219,6 @@
         </button>
         <button class="item-btn" type="button" data-key="text-2">
           <span class="item-num">02</span><em>Surface &amp; Rubbing</em>
-        </button>
-      </div>
-    </div>
-
-    <div class="cat-group" data-cat="BIOGRAPHY">
-      <button class="cat-toggle" type="button" aria-expanded="false">
-        <span>BIOGRAPHY</span>
-        <span class="sign">+</span>
-      </button>
-      <div class="cat-items">
-        <button class="item-btn" type="button" data-key="bio-1">
-          <span class="item-num">01</span><em>Exhibitions &amp; Education</em>
-        </button>
-        <button class="item-btn" type="button" data-key="bio-2">
-          <span class="item-num">02</span><em>Publications &amp; Screenings</em>
         </button>
       </div>
     </div>
@@ -277,21 +269,21 @@
         sub: "TEXT · Critical Fragment",
         body: "표면과 접촉의 기록을 다루는 짧은 텍스트 아카이브 영역입니다."
       },
-      "bio-1": {
+      "cv": {
         type: "text",
-        title: "Exhibitions & Education",
-        sub: "BIOGRAPHY · CV",
-        body: "MFA, The Glasgow School of Art\nBFA, Chung-Ang University\nSolo & Group Exhibitions 목록을 여기에 정리합니다."
-      },
-      "bio-2": {
-        type: "text",
-        title: "Publications & Screenings",
-        sub: "BIOGRAPHY · Index",
-        body: "출판물, 스크리닝, 리서치 참여 이력을 연도순으로 정리합니다."
+        title: "CV",
+        sub: "Education · Exhibitions · Publications",
+        body: "Education\nMFA, The Glasgow School of Art\nBFA, Chung-Ang University\n\nExhibitions & Projects\n여기에 개인전, 단체전, 출판, 스크리닝 이력을 연도순으로 정리합니다."
       }
     };
 
     const stage = document.getElementById("stage");
+    const cvLink = document.getElementById("cv-link");
+
+    function clearActive() {
+      document.querySelectorAll(".item-btn").forEach(b => b.classList.remove("is-active"));
+      cvLink.classList.remove("is-active");
+    }
 
     function render(key) {
       const data = ARCHIVE_DATA[key];
@@ -337,10 +329,17 @@
 
     document.querySelectorAll(".item-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".item-btn").forEach(b => b.classList.remove("is-active"));
+        clearActive();
         btn.classList.add("is-active");
         render(btn.dataset.key);
       });
+    });
+
+    cvLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      clearActive();
+      cvLink.classList.add("is-active");
+      render("cv");
     });
 
     render("work-1");
