@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nanjoo Lee</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,400;0,500;1,100;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,400;0,500;1,100;1,200;1,400&display=swap" rel="stylesheet">
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -124,14 +124,14 @@
     }
     .text-entry h2 { font-size: 16px; font-weight: 500; margin-bottom: 12px; }
 
-    /* 3번 칼럼: 2번 칼럼 위로 겹치는 대형 우측 정렬 인덱스 (최소 웨이트 100) */
+    /* 3번 칼럼: 2번 칼럼 위로 겹치는 대형 우측 정렬 인덱스 (웨이트 200) */
     .right {
       position: relative;
       z-index: 20;
       margin-left: -190px;
       padding: 28px 22px 48px 0;
       font-size: 20px;
-      font-weight: 100;
+      font-weight: 200;
       text-align: right;
       pointer-events: none;
     }
@@ -140,7 +140,7 @@
     }
     .cat-label {
       font-size: 20px;
-      font-weight: 100;
+      font-weight: 200;
       letter-spacing: 0.03em;
       color: #111;
       text-align: right;
@@ -160,7 +160,7 @@
       border-bottom: 0.15pt solid rgba(17, 17, 17, 0.45);
       font-family: inherit;
       font-size: 20px;
-      font-weight: 100;
+      font-weight: 200;
       line-height: 1.28;
       color: #111;
       padding: 9px 0;
@@ -170,11 +170,11 @@
       overflow-wrap: anywhere;
     }
     .item-btn em {
-      font-weight: 100;
+      font-weight: 200;
     }
     .item-btn:hover { opacity: 0.65; }
     .item-btn.is-active {
-      font-weight: 100;
+      font-weight: 200;
       text-decoration: underline;
       text-underline-offset: 4px;
     }
@@ -183,8 +183,8 @@
       body { display: block; height: auto; overflow: visible; }
       .col { height: auto; overflow: visible; padding: 20px; margin-left: 0; pointer-events: auto; }
       .center { padding: 20px; }
-      .right { padding: 20px; font-size: 18px; font-weight: 100; text-align: right; }
-      .cat-label, .item-btn { font-size: 18px; font-weight: 100; text-shadow: none; }
+      .right { padding: 20px; font-size: 18px; font-weight: 200; text-align: right; }
+      .cat-label, .item-btn { font-size: 18px; font-weight: 200; text-shadow: none; }
       .spread-grid { grid-template-columns: 1fr; }
       .tile.span-7, .tile.span-5, .tile.span-4, .tile.span-6, .tile.span-8, .tile.span-12 {
         grid-column: span 1;
@@ -231,7 +231,7 @@
     const ARCHIVE_DATA = {
       "work-1": {
         type: "spread",
-        title: "Platanus Diary",
+        title: "플라티스 Platys",
         sub: "Charcoal rubbing, graphite, acrylic ink on jangji",
         tiles: [
           { span: "span-7", label: "IMG 01A — INSTALL VIEW", caption: "전경 시트 01" },
@@ -241,7 +241,7 @@
         ]
       },
       "work-2": {
-        type: "spread",
+        type: "플라타너스다이어리 Plane Tree Diary",
         title: "Composition of Translation",
         sub: "Mixed media / moving image",
         tiles: [
@@ -253,7 +253,16 @@
       },
       "work-3": {
         type: "spread",
-        title: "Dear Soap",
+        title: "비누가 쓴 문장",
+        sub: "Object, archival documentation",
+        tiles: [
+          { span: "span-5", label: "IMG 03A — OBJECT", caption: "오브제 기록" },
+          { span: "span-7", label: "IMG 03B — WALL", caption: "벽면 구성" }
+        ]
+      },
+         "work-4": {
+        type: "spread",
+        title: "비누에게 Dear Soap",
         sub: "Object, archival documentation",
         tiles: [
           { span: "span-5", label: "IMG 03A — OBJECT", caption: "오브제 기록" },
@@ -262,7 +271,7 @@
       },
       "text-1": {
         type: "text",
-        title: "Portaling Notes",
+        title: "플라타너스다이어리 Plane Tree Diary",
         sub: "TEXT · Essay / Field Note",
         body: "여기에 작업 노트나 에세이 본문을 넣습니다. 나중에 구글 시트나 별도 데이터 파일로 분리하면 본문만 교체할 수 있습니다."
       },
