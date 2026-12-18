@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nanjoo Lee</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      display: grid;
+      grid-template-columns: 280px 1fr 220px;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .col { height: 100vh; overflow-y: auto; padding: 24px; }
+    .left { border-right: 1px solid #eee; font-size: 13px; line-height: 1.6; }
+    .center { background: #fafafa; }
+    .right { border-left: 1px solid #eee; font-size: 13px; }
+    .work-box { height: 500px; background: #e5e5e5; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; }
+    .index-item { margin-bottom: 18px; }
+    @media (max-width: 768px) {
+      body { display: block; height: auto; overflow: visible; }
+      .col { height: auto; overflow: visible; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="col left">
+    <h2>Nanjoo Lee</h2>
+    <p>Visual Artist</p><br />
+    <p>Email / Instagram / CV</p><br />
+    <p>여기에 국문·영문 작가 노트가 들어갑니다.</p>
+  </aside>
+  <main class="col center">
+    <div class="work-box">이미지 1 자리</div>
+    <div class="work-box">이미지 2 자리</div>
+    <div class="work-box">이미지 3 자리</div>
+  </main>
+  <nav class="col right">
+    <div class="index-item">01<br /><em>Project Title 1</em></div>
+    <div class="index-item">02<br /><em>Project Title 2</em></div>
+    <div class="index-item">03<br /><em>Project Title 3</em></div>
+  </nav>
+</body>
+</html>
