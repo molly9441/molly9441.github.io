@@ -4,10 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nanjoo Lee</title>
-  <!-- 웹폰트 불러오기 (Inter + Pretendard) -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  
+
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -15,60 +14,336 @@
       color: #111;
       letter-spacing: -0.015em;
       display: grid;
-      grid-template-columns: 280px 1fr 220px;
-      height: 100vh;
+      grid-template-columns: 270px 1fr 240px;
+      height: 100dvh;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
+      background: #fff;
     }
-    .col { height: 100vh; overflow-y: auto; padding: 28px 24px; }
-    .left { border-right: 1px solid #f0f0f0; font-size: 13px; line-height: 1.65; }
-    .left h2 { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
-    .left a { color: #111; text-decoration: none; display: inline-block; margin-bottom: 2px; }
-    .left a:hover { text-decoration: underline; }
-    .center { background: #fff; }
-    .right { border-left: 1px solid #f0f0f0; font-size: 13px; line-height: 1.45; }
-    .work-box { height: 500px; background: #f3f3f3; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; color: #888; font-size: 12px; }
-    .index-item { margin-bottom: 22px; }
-    .index-num { font-size: 16px; font-weight: 400; margin-bottom: 2px; }
-    .index-title { font-style: italic; font-size: 12px; color: #333; }
-    @media (max-width: 768px) {
+
+    .col {
+      height: 100dvh;
+      overflow-y: auto;
+      padding: 28px 22px;
+    }
+
+    /* 1번 칼럼: 프로필 & 노트 */
+    .left {
+      border-right: 1px solid #efefef;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .left h1 { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .left .meta { color: #555; margin-bottom: 14px; }
+    .left .links { margin-bottom: 20px; }
+    .left .links a {
+      display: block;
+      color: #111;
+      text-decoration: none;
+      margin-bottom: 3px;
+    }
+    .left .links a:hover { text-decoration: underline; }
+    .left .note-en, .left .note-ko { margin-bottom: 14px; color: #222; }
+
+    /* 2번 칼럼: 펼쳐진 작업·아카이브 스프레드 */
+    .center {
+      background: #fafafa;
+      padding: 28px;
+    }
+    .spread-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    .spread-title { font-size: 14px; font-weight: 500; }
+    .spread-sub { font-size: 12px; color: #666; font-style: italic; }
+
+    .spread-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .tile {
+      background: #ececec;
+      border: 1px solid #e2e2e2;
+      padding: 14px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tile.span-7 { grid-column: span 7; min-height: 310px; }
+    .tile.span-5 { grid-column: span 5; min-height: 250px; }
+    .tile.span-4 { grid-column: span 4; min-height: 230px; }
+    .tile.span-8 { grid-column: span 8; min-height: 280px; }
+    .tile.span-12 { grid-column: span 12; min-height: 180px; background: #fff; }
+
+    .tile-label { font-size: 11px; color: #666; }
+    .tile-caption { font-size: 12px; color: #222; line-height: 1.5; }
+
+    .text-entry {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      padding: 24px;
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: #222;
+      max-width: 740px;
+    }
+    .text-entry h2 { font-size: 16px; font-weight: 500; margin-bottom: 12px; }
+
+    /* 3번 칼럼: 카테고리 아코디언 */
+    .right {
+      border-left: 1px solid #efefef;
+      font-size: 13px;
+    }
+    .cat-group {
+      border-bottom: 1px solid #efefef;
+      padding: 12px 0;
+    }
+    .cat-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #111;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .cat-items {
+      display: none;
+      padding-top: 8px;
+    }
+    .cat-group.is-open .cat-items {
+      display: block;
+    }
+    .item-btn {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #444;
+      padding: 6px 4px;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+    .item-btn:hover { background: #f5f5f5; color: #111; }
+    .item-btn.is-active {
+      font-weight: 500;
+      color: #111;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .item-num {
+      display: inline-block;
+      width: 24px;
+      color: #888;
+      font-size: 11px;
+    }
+
+    @media (max-width: 900px) {
       body { display: block; height: auto; overflow: visible; }
       .col { height: auto; overflow: visible; border: none; padding: 20px; }
+      .center { padding: 20px; }
+      .spread-grid { grid-template-columns: 1fr; }
+      .tile.span-7, .tile.span-5, .tile.span-4, .tile.span-8, .tile.span-12 {
+        grid-column: span 1;
+        min-height: 200px;
+      }
     }
   </style>
 </head>
 <body>
   <aside class="col left">
-    <h2>Nanjoo Lee</h2>
-    <p>South-korean artist,<br />Currently based in Seoul</p><br />
-    <p>
-      <a href="#">↗ Email</a><br />
-      <a href="#">↗ Instagram</a><br />
+    <h1>Nanjoo Lee</h1>
+    <div class="meta">Visual Artist<br />Seoul</div>
+    <div class="links">
+      <a href="#">↗ Email</a>
+      <a href="#">↗ Instagram</a>
       <a href="#">↗ CV</a>
-    </p><br />
-    <p>여기에 영문 작가 노트가 들어갑니다.</p><br />
-    <p>여기에 국문 작가 노트가 들어갑니다.</p>
+    </div>
+    <div class="note-en">English artist statement placeholder.</div>
+    <div class="note-ko">국문 작가 노트 자리입니다.</div>
   </aside>
 
-  <main class="col center">
-    <div class="work-box">이미지 1 자리</div>
-    <div class="work-box">이미지 2 자리</div>
-    <div class="work-box">이미지 3 자리</div>
-  </main>
+  <main class="col center" id="stage"></main>
 
-  <nav class="col right">
-    <div class="index-item">
-      <div class="index-num">01</div>
-      <div class="index-title">Composition of Translation</div>
+  <nav class="col right" aria-label="Archive categories">
+    <div class="cat-group is-open" data-cat="WORK">
+      <button class="cat-toggle" type="button" aria-expanded="true">
+        <span>WORK</span>
+        <span class="sign">−</span>
+      </button>
+      <div class="cat-items">
+        <button class="item-btn is-active" type="button" data-key="work-1">
+          <span class="item-num">01</span><em>Platanus Diary</em>
+        </button>
+        <button class="item-btn" type="button" data-key="work-2">
+          <span class="item-num">02</span><em>Composition of Translation</em>
+        </button>
+        <button class="item-btn" type="button" data-key="work-3">
+          <span class="item-num">03</span><em>Dear Soap</em>
+        </button>
+      </div>
     </div>
-    <div class="index-item">
-      <div class="index-num">02</div>
-      <div class="index-title">Translating Practice 2</div>
+
+    <div class="cat-group" data-cat="TEXT">
+      <button class="cat-toggle" type="button" aria-expanded="false">
+        <span>TEXT</span>
+        <span class="sign">+</span>
+      </button>
+      <div class="cat-items">
+        <button class="item-btn" type="button" data-key="text-1">
+          <span class="item-num">01</span><em>Portaling Notes</em>
+        </button>
+        <button class="item-btn" type="button" data-key="text-2">
+          <span class="item-num">02</span><em>Surface &amp; Rubbing</em>
+        </button>
+      </div>
     </div>
-    <div class="index-item">
-      <div class="index-num">03</div>
-      <div class="index-title">Translating Practice 1</div>
+
+    <div class="cat-group" data-cat="BIOGRAPHY">
+      <button class="cat-toggle" type="button" aria-expanded="false">
+        <span>BIOGRAPHY</span>
+        <span class="sign">+</span>
+      </button>
+      <div class="cat-items">
+        <button class="item-btn" type="button" data-key="bio-1">
+          <span class="item-num">01</span><em>Exhibitions &amp; Education</em>
+        </button>
+        <button class="item-btn" type="button" data-key="bio-2">
+          <span class="item-num">02</span><em>Publications &amp; Screenings</em>
+        </button>
+      </div>
     </div>
   </nav>
+
+  <script>
+    const ARCHIVE_DATA = {
+      "work-1": {
+        type: "spread",
+        title: "01 · Platanus Diary",
+        sub: "Charcoal rubbing, graphite, acrylic ink on jangji",
+        tiles: [
+          { span: "span-7", label: "IMG 01A — INSTALL VIEW", caption: "전경 시트 01" },
+          { span: "span-5", label: "IMG 01B — DETAIL", caption: "수피 탁본 디테일" },
+          { span: "span-4", label: "IMG 01C — SHEET", caption: "이합장지 레이어" },
+          { span: "span-8", label: "IMG 01D — SPREAD", caption: "연작 비교 배치" }
+        ]
+      },
+      "work-2": {
+        type: "spread",
+        title: "02 · Composition of Translation",
+        sub: "Mixed media / moving image",
+        tiles: [
+          { span: "span-8", label: "IMG 02A — MAIN", caption: "메인 스프레드" },
+          { span: "span-4", label: "IMG 02B — TEXTILE", caption: "투명 원단 테스트" },
+          { span: "span-6", label: "IMG 02C — FRAME", caption: "영상 스틸 01" },
+          { span: "span-6", label: "IMG 02D — FRAME", caption: "영상 스틸 02" }
+        ]
+      },
+      "work-3": {
+        type: "spread",
+        title: "03 · Dear Soap",
+        sub: "Object, archival documentation",
+        tiles: [
+          { span: "span-5", label: "IMG 03A — OBJECT", caption: "오브제 기록" },
+          { span: "span-7", label: "IMG 03B — WALL", caption: "벽면 구성" }
+        ]
+      },
+      "text-1": {
+        type: "text",
+        title: "Portaling Notes",
+        sub: "TEXT · Essay / Field Note",
+        body: "여기에 작업 노트나 에세이 본문을 넣습니다. 나중에 구글 시트나 별도 데이터 파일로 분리하면 본문만 교체할 수 있습니다."
+      },
+      "text-2": {
+        type: "text",
+        title: "Surface & Rubbing",
+        sub: "TEXT · Critical Fragment",
+        body: "표면과 접촉의 기록을 다루는 짧은 텍스트 아카이브 영역입니다."
+      },
+      "bio-1": {
+        type: "text",
+        title: "Exhibitions & Education",
+        sub: "BIOGRAPHY · CV",
+        body: "MFA, The Glasgow School of Art\nBFA, Chung-Ang University\nSolo & Group Exhibitions 목록을 여기에 정리합니다."
+      },
+      "bio-2": {
+        type: "text",
+        title: "Publications & Screenings",
+        sub: "BIOGRAPHY · Index",
+        body: "출판물, 스크리닝, 리서치 참여 이력을 연도순으로 정리합니다."
+      }
+    };
+
+    const stage = document.getElementById("stage");
+
+    function render(key) {
+      const data = ARCHIVE_DATA[key];
+      if (!data) return;
+
+      if (data.type === "spread") {
+        const tilesHtml = data.tiles.map(t => `
+          <article class="tile ${t.span}">
+            <div class="tile-label">${t.label}</div>
+            <div class="tile-caption">${t.caption}</div>
+          </article>
+        `).join("");
+
+        stage.innerHTML = `
+          <div class="spread-header">
+            <div class="spread-title">${data.title}</div>
+            <div class="spread-sub">${data.sub}</div>
+          </div>
+          <div class="spread-grid">${tilesHtml}</div>
+        `;
+      } else {
+        stage.innerHTML = `
+          <div class="spread-header">
+            <div class="spread-title">${data.title}</div>
+            <div class="spread-sub">${data.sub}</div>
+          </div>
+          <div class="text-entry">
+            <h2>${data.title}</h2>
+            <p>${data.body.replace(/\n/g, "<br />")}</p>
+          </div>
+        `;
+      }
+    }
+
+    document.querySelectorAll(".cat-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const group = btn.closest(".cat-group");
+        const isOpen = group.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+        btn.querySelector(".sign").textContent = isOpen ? "−" : "+";
+      });
+    });
+
+    document.querySelectorAll(".item-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".item-btn").forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        render(btn.dataset.key);
+      });
+    });
+
+    render("work-1");
+  </script>
 </body>
 </html>
