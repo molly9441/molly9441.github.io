@@ -14,7 +14,8 @@
       color: #111;
       letter-spacing: -0.015em;
       display: grid;
-      grid-template-columns: 240px minmax(0, 1fr) 310px;
+      /* 1번 칼럼 360px로 확장, 2번 칼럼은 콘텐츠 폭 유지, 3번 칼럼이 안쪽으로 더 깊게 겹침 */
+      grid-template-columns: 360px minmax(0, 1fr) 310px;
       height: 100dvh;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
@@ -60,11 +61,11 @@
     }
     .left .note-en, .left .note-ko { margin-bottom: 14px; color: #222; }
 
-    /* 2번 칼럼: 직사각형 블록 스프레드 (스크롤바 숨김) */
+    /* 2번 칼럼: 직사각형 블록 스프레드 (스크롤바 숨김, 기존 폭 유지) */
     .center {
       position: relative;
       z-index: 1;
-      padding: 28px 112px 48px 12px;
+      padding: 28px 24px 48px 12px;
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
@@ -124,11 +125,11 @@
     }
     .text-entry h2 { font-size: 16px; font-weight: 500; margin-bottom: 12px; }
 
-    /* 3번 칼럼: 2번 칼럼 이미지 위로 겹치는 대형 인덱스 */
+    /* 3번 칼럼: 1번 확장만큼 2번 칼럼 위로 더 깊게 겹치는 대형 인덱스 */
     .right {
       position: relative;
       z-index: 20;
-      margin-left: -96px;
+      margin-left: -216px;
       padding: 28px 24px 48px 0;
       font-size: 20px;
       pointer-events: none;
