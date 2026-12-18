@@ -14,7 +14,7 @@
       color: #111;
       letter-spacing: -0.015em;
       display: grid;
-      grid-template-columns: 270px 1fr 240px;
+      grid-template-columns: 240px minmax(0, 1fr) 310px;
       height: 100dvh;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
@@ -25,11 +25,14 @@
       height: 100dvh;
       overflow-y: auto;
       padding: 28px 22px;
-      background: #fff;
+      background: transparent;
     }
 
     /* 1번 칼럼: 프로필 & 노트 */
     .left {
+      position: relative;
+      z-index: 10;
+      background: #fff;
       font-size: 13px;
       line-height: 1.65;
     }
@@ -57,14 +60,16 @@
     }
     .left .note-en, .left .note-ko { margin-bottom: 14px; color: #222; }
 
-    /* 2번 칼럼: 펼쳐진 작업·아카이브 스프레드 (스크롤바 숨김) */
+    /* 2번 칼럼: 직사각형 블록 스프레드 (스크롤바 숨김) */
     .center {
-      padding: 28px;
-      scrollbar-width: none; /* Firefox */
-      -ms-overflow-style: none; /* IE, Edge */
+      position: relative;
+      z-index: 1;
+      padding: 28px 112px 48px 12px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
     }
     .center::-webkit-scrollbar {
-      display: none; /* Chrome, Safari, Opera */
+      display: none;
     }
 
     .spread-header {
@@ -72,100 +77,111 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
     }
     .spread-title { font-size: 14px; font-weight: 500; }
     .spread-sub { font-size: 12px; color: #666; font-style: italic; }
 
     .spread-grid {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 16px;
-      align-items: start;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-flow: dense;
+      gap: 12px;
+      align-items: stretch;
     }
     .tile {
       background: #f2f2f2;
       padding: 14px;
-      min-height: 220px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow: hidden;
     }
     .tile.is-link { cursor: pointer; }
-    .tile.is-link:hover { background: #eaeaea; }
-    .tile.span-7 { grid-column: span 7; min-height: 310px; }
-    .tile.span-5 { grid-column: span 5; min-height: 250px; }
-    .tile.span-4 { grid-column: span 4; min-height: 230px; }
-    .tile.span-6 { grid-column: span 6; min-height: 240px; }
-    .tile.span-8 { grid-column: span 8; min-height: 280px; }
-    .tile.span-12 { grid-column: span 12; min-height: 180px; }
+    .tile.is-link:hover { background: #e8e8e8; }
+
+    /* 가로·세로 비율이 섞여도 외곽이 직사각형으로 맞물리는 span 조합 */
+    .tile.span-7 { grid-column: span 7; min-height: 290px; }
+    .tile.span-5 { grid-column: span 5; min-height: 290px; }
+    .tile.span-4 { grid-column: span 4; min-height: 340px; }
+    .tile.span-8 { grid-column: span 8; min-height: 340px; }
+    .tile.span-6 { grid-column: span 6; min-height: 250px; }
+    .tile.span-12 { grid-column: span 12; min-height: 210px; }
 
     .tile-label { font-size: 11px; color: #666; }
     .tile-caption { font-size: 12px; color: #222; line-height: 1.5; }
 
     .text-entry {
-      padding: 8px 0 24px;
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 16px 20px 28px 0;
       font-size: 13.5px;
       line-height: 1.8;
       color: #222;
-      max-width: 740px;
+      max-width: 680px;
     }
     .text-entry h2 { font-size: 16px; font-weight: 500; margin-bottom: 12px; }
 
-    /* 3번 칼럼: 상시 노출 카테고리 & 프로젝트 목록 */
+    /* 3번 칼럼: 2번 칼럼 이미지 위로 겹치는 대형 인덱스 */
     .right {
-      font-size: 14.5px;
+      position: relative;
+      z-index: 20;
+      margin-left: -96px;
+      padding: 28px 24px 48px 0;
+      font-size: 20px;
+      pointer-events: none;
     }
     .cat-group {
-      margin-bottom: 24px;
+      margin-bottom: 32px;
     }
     .cat-label {
-      font-size: 14.5px;
+      font-size: 20px;
       font-weight: 500;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: #111;
-      padding: 6px 0;
-      border-bottom: 0.15pt solid #d8d8d8;
+      padding: 8px 0;
+      border-bottom: 0.15pt solid #111;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.92);
     }
     .cat-items {
       display: block;
     }
     .item-btn {
+      display: block;
       width: 100%;
       text-align: left;
       background: none;
       border: none;
-      border-bottom: 0.15pt solid #d8d8d8;
+      border-bottom: 0.15pt solid rgba(17, 17, 17, 0.45);
       font-family: inherit;
-      font-size: 14.5px;
-      line-height: 1.45;
-      color: #444;
-      padding: 7px 0;
+      font-size: 20px;
+      line-height: 1.28;
+      color: #111;
+      padding: 9px 0;
       cursor: pointer;
+      pointer-events: auto;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.92);
+      overflow-wrap: anywhere;
     }
-    .item-btn:hover { color: #111; }
+    .item-btn:hover { opacity: 0.65; }
     .item-btn.is-active {
       font-weight: 500;
-      color: #111;
       text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .item-num {
-      display: inline-block;
-      width: 26px;
-      color: #888;
-      font-size: 12px;
+      text-underline-offset: 4px;
     }
 
     @media (max-width: 900px) {
       body { display: block; height: auto; overflow: visible; }
-      .col { height: auto; overflow: visible; padding: 20px; }
+      .col { height: auto; overflow: visible; padding: 20px; margin-left: 0; pointer-events: auto; }
       .center { padding: 20px; }
+      .right { padding: 20px; font-size: 18px; }
+      .cat-label, .item-btn { font-size: 18px; text-shadow: none; }
       .spread-grid { grid-template-columns: 1fr; }
       .tile.span-7, .tile.span-5, .tile.span-4, .tile.span-6, .tile.span-8, .tile.span-12 {
         grid-column: span 1;
-        min-height: 200px;
+        min-height: 220px;
       }
     }
   </style>
@@ -189,27 +205,17 @@
     <div class="cat-group">
       <div class="cat-label">WORK</div>
       <div class="cat-items">
-        <button class="item-btn" type="button" data-key="work-1">
-          <span class="item-num">01</span><em>Platanus Diary</em>
-        </button>
-        <button class="item-btn" type="button" data-key="work-2">
-          <span class="item-num">02</span><em>Composition of Translation</em>
-        </button>
-        <button class="item-btn" type="button" data-key="work-3">
-          <span class="item-num">03</span><em>Dear Soap</em>
-        </button>
+        <button class="item-btn" type="button" data-key="work-1"><em>Platanus Diary</em></button>
+        <button class="item-btn" type="button" data-key="work-2"><em>Composition of Translation</em></button>
+        <button class="item-btn" type="button" data-key="work-3"><em>Dear Soap</em></button>
       </div>
     </div>
 
     <div class="cat-group">
       <div class="cat-label">TEXT</div>
       <div class="cat-items">
-        <button class="item-btn" type="button" data-key="text-1">
-          <span class="item-num">01</span><em>Portaling Notes</em>
-        </button>
-        <button class="item-btn" type="button" data-key="text-2">
-          <span class="item-num">02</span><em>Surface &amp; Rubbing</em>
-        </button>
+        <button class="item-btn" type="button" data-key="text-1"><em>Portaling Notes</em></button>
+        <button class="item-btn" type="button" data-key="text-2"><em>Surface &amp; Rubbing</em></button>
       </div>
     </div>
   </nav>
@@ -218,7 +224,7 @@
     const ARCHIVE_DATA = {
       "work-1": {
         type: "spread",
-        title: "01 · Platanus Diary",
+        title: "Platanus Diary",
         sub: "Charcoal rubbing, graphite, acrylic ink on jangji",
         tiles: [
           { span: "span-7", label: "IMG 01A — INSTALL VIEW", caption: "전경 시트 01" },
@@ -229,7 +235,7 @@
       },
       "work-2": {
         type: "spread",
-        title: "02 · Composition of Translation",
+        title: "Composition of Translation",
         sub: "Mixed media / moving image",
         tiles: [
           { span: "span-8", label: "IMG 02A — MAIN", caption: "메인 스프레드" },
@@ -240,7 +246,7 @@
       },
       "work-3": {
         type: "spread",
-        title: "03 · Dear Soap",
+        title: "Dear Soap",
         sub: "Object, archival documentation",
         tiles: [
           { span: "span-5", label: "IMG 03A — OBJECT", caption: "오브제 기록" },
