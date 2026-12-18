@@ -4,43 +4,71 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nanjoo Lee</title>
+  <!-- 웹폰트 불러오기 (Inter + Pretendard) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Inter", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #111;
+      letter-spacing: -0.015em;
       display: grid;
       grid-template-columns: 280px 1fr 220px;
       height: 100vh;
       overflow: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    .col { height: 100vh; overflow-y: auto; padding: 24px; }
-    .left { border-right: 1px solid #eee; font-size: 13px; line-height: 1.6; }
-    .center { background: #fafafa; }
-    .right { border-left: 1px solid #eee; font-size: 13px; }
-    .work-box { height: 500px; background: #e5e5e5; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; }
-    .index-item { margin-bottom: 18px; }
+    .col { height: 100vh; overflow-y: auto; padding: 28px 24px; }
+    .left { border-right: 1px solid #f0f0f0; font-size: 13px; line-height: 1.65; }
+    .left h2 { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .left a { color: #111; text-decoration: none; display: inline-block; margin-bottom: 2px; }
+    .left a:hover { text-decoration: underline; }
+    .center { background: #fff; }
+    .right { border-left: 1px solid #f0f0f0; font-size: 13px; line-height: 1.45; }
+    .work-box { height: 500px; background: #f3f3f3; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; color: #888; font-size: 12px; }
+    .index-item { margin-bottom: 22px; }
+    .index-num { font-size: 16px; font-weight: 400; margin-bottom: 2px; }
+    .index-title { font-style: italic; font-size: 12px; color: #333; }
     @media (max-width: 768px) {
       body { display: block; height: auto; overflow: visible; }
-      .col { height: auto; overflow: visible; border: none; }
+      .col { height: auto; overflow: visible; border: none; padding: 20px; }
     }
   </style>
 </head>
 <body>
   <aside class="col left">
     <h2>Nanjoo Lee</h2>
-    <p>Visual Artist</p><br />
-    <p>Email / Instagram / CV</p><br />
-    <p>여기에 국문·영문 작가 노트가 들어갑니다.</p>
+    <p>South-korean artist,<br />Currently based in Seoul</p><br />
+    <p>
+      <a href="#">↗ Email</a><br />
+      <a href="#">↗ Instagram</a><br />
+      <a href="#">↗ CV</a>
+    </p><br />
+    <p>여기에 영문 작가 노트가 들어갑니다.</p><br />
+    <p>여기에 국문 작가 노트가 들어갑니다.</p>
   </aside>
+
   <main class="col center">
     <div class="work-box">이미지 1 자리</div>
     <div class="work-box">이미지 2 자리</div>
     <div class="work-box">이미지 3 자리</div>
   </main>
+
   <nav class="col right">
-    <div class="index-item">01<br /><em>Project Title 1</em></div>
-    <div class="index-item">02<br /><em>Project Title 2</em></div>
-    <div class="index-item">03<br /><em>Project Title 3</em></div>
+    <div class="index-item">
+      <div class="index-num">01</div>
+      <div class="index-title">Composition of Translation</div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">02</div>
+      <div class="index-title">Translating Practice 2</div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">03</div>
+      <div class="index-title">Translating Practice 1</div>
+    </div>
   </nav>
 </body>
 </html>
